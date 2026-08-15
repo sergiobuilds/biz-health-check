@@ -2,7 +2,7 @@
 doc_kind: project-map
 status: canonical
 version: 2026-06-21_v1
-canonical_path: /home/elite/projects/personal/products/biz-health-check/docs/MASTER-MAP.md
+canonical_path: /home/campbell/projects/personal/products/biz-health-check/docs/MASTER-MAP.md
 ---
 
 # Biz Health Check MASTER-MAP
