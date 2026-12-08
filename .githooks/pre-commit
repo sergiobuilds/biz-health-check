@@ -1,0 +1,3 @@
+#!/bin/sh
+# 커밋 전에는 빠른 검사만 돌린다. 전체 검사는 CI가 한다.
+python3 scripts/check-file-layout.py --staged && python3 scripts/check-docs.py --staged && python3 scripts/check-code.py --staged && git diff --cached --check

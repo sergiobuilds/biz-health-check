@@ -1,0 +1,38 @@
+# 전체 검사는 여기서 돌린다. 로컬에서는 바꾼 부분의 검사만 돌린다.
+name: checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/check-file-layout.py --base "origin/${{ github.base_ref }}"
+      - run: python3 scripts/check-docs.py --base "origin/${{ github.base_ref }}"
+      - run: python3 scripts/check-code.py --base "origin/${{ github.base_ref }}"
+      - run: git diff --check "origin/${{ github.base_ref }}...HEAD"
+
+  python-compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q -x '(^|/)(vendor|node_modules|\.venv)/' .
